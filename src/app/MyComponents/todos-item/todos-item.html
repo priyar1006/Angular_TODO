@@ -1,0 +1,21 @@
+<div class="todo-item">
+  <div class="todo-content">
+    <h3><i class="fas fa-tasks"></i> {{ todo.title }}</h3>
+    <p><i class="fas fa-info-circle"></i> {{ todo.desc }}</p>
+  </div>
+  <div class="todo-meta">
+    <span class="status" [class.active]="todo.active" [class.completed]="!todo.active">
+      <i class="fas" [class.fa-play]="todo.active" [class.fa-check]="!todo.active"></i>
+      {{ todo.active ? 'Active' : 'Completed' }}
+    </span>
+    <div class="buttons">
+      <button (click)="toggle.emit(todo)" class="toggle-btn">
+        <i class="fas" [class.fa-pause]="todo.active" [class.fa-play]="!todo.active"></i>
+        {{ todo.active ? 'Mark Complete' : 'Mark Active' }}
+      </button>
+      <button (click)="delete.emit(todo)" class="delete-btn">
+        <i class="fas fa-trash"></i> Delete
+      </button>
+    </div>
+  </div>
+</div>

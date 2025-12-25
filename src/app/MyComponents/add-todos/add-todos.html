@@ -1,0 +1,19 @@
+<div class="add-todo-form">
+  <h2>Add a Todo</h2>
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="title">Title:</label>
+      <input type="text" id="title" [(ngModel)]="title" name="title" required>
+    </div>
+    <div class="form-group">
+      <label for="desc">Description:</label>
+      <textarea id="desc" [(ngModel)]="desc" name="desc"></textarea>
+    </div>
+    <div class="form-group">
+      <label>
+        <input type="checkbox" [(ngModel)]="active" name="active"> Active
+      </label>
+    </div>
+    <button type="submit" class="add-btn">Add Todo</button>
+  </form>
+</div>
